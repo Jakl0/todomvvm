@@ -1,0 +1,33 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="todomvvm.MainPage">
+
+    <HorizontalStackLayout>
+        <VerticalStackLayout>
+            <Entry Text="{Binding NewTaskTitle}"
+                   Placeholder="nazwa zadania"/>
+            <Button Text="Dodaj Zadanie"
+                    Command="{Binding AddTaskCommand}"/>
+        </VerticalStackLayout>
+        <VerticalStackLayout>
+            <Label Text="{Binding TaskCount,StringFormat='Liczba zadań: {0}'}"/>
+            <CollectionView ItemsSource="{Binding Tasks}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border>
+
+                            <Label Text="{Binding TaskTitle}"
+                                   FontSize="10"
+                                   />
+                            <CheckBox 
+                                      IsChecked="{Binding isCompleted}" 
+                                      VerticalOptions="Center"/>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </VerticalStackLayout>
+    </HorizontalStackLayout>
+
+</ContentPage>
