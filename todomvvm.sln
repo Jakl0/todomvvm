@@ -5,7 +5,7 @@ VisualStudioVersion = 17.14.36414.22
 MinimumVisualStudioVersion = 10.0.40219.1
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "todomvvm", "todomvvm\todomvvm.csproj", "{3416B6E0-EE85-4541-B253-347C312B626C}"
 EndProject
-Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MauiApp1", "MauiApp1\MauiApp1.csproj", "{F0982081-A0FA-47A7-A04C-F31390FDF871}"
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "zadanieDI", "MauiApp1\zadanieDI.csproj", "{F0982081-A0FA-47A7-A04C-F31390FDF871}"
 EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
