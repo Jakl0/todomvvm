@@ -3,30 +3,37 @@
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
              x:Class="todomvvm.MainPage">
 
-    <HorizontalStackLayout>
-        <VerticalStackLayout>
+    <HorizontalStackLayout Padding="10" HorizontalOptions="Fill">
+        <VerticalStackLayout Padding="10" HorizontalOptions="Start">
             <Entry Text="{Binding NewTaskTitle}"
                    Placeholder="nazwa zadania"/>
             <Button Text="Dodaj Zadanie"
                     Command="{Binding AddTaskCommand}"/>
         </VerticalStackLayout>
-        <VerticalStackLayout>
+        <VerticalStackLayout Padding="10" HorizontalOptions="End">
             <Label Text="{Binding TaskCount,StringFormat='Liczba zadań: {0}'}"/>
+            
             <CollectionView ItemsSource="{Binding Tasks}">
+                
                 <CollectionView.ItemTemplate>
                     <DataTemplate>
                         <Border>
-
-                            <Label Text="{Binding TaskTitle}"
-                                   FontSize="10"
-                                   />
-                            <CheckBox 
+                            <HorizontalStackLayout Padding="10" HorizontalOptions="Fill">
+                                <Label Text="{Binding TaskTitle}"
+                                       VerticalOptions="Center"
+                                       
+                                       />
+                                <CheckBox 
                                       IsChecked="{Binding isCompleted}" 
-                                      VerticalOptions="Center"/>
+                                      VerticalOptions="Center"
+                                        HorizontalOptions="End"/>
+                            </HorizontalStackLayout>
                         </Border>
+                        
                     </DataTemplate>
                 </CollectionView.ItemTemplate>
             </CollectionView>
+                
         </VerticalStackLayout>
     </HorizontalStackLayout>
 

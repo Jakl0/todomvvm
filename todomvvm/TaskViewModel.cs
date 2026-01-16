@@ -11,7 +11,20 @@ namespace todomvvm
     public class TaskViewModel:BaseViewModel
     {
         private string _newTaskTitle;
-        public int taskCount=0;
+        private int taskCount=0;
+
+        public int TaskCount
+        {
+            get => taskCount;
+            set
+            {
+                if (taskCount != value)
+                {
+                    taskCount = value;
+                    OnPropertyChanged(nameof(TaskCount));
+                }
+            }
+        }
         public string NewTaskTitle
         {
             get => _newTaskTitle;
@@ -45,7 +58,7 @@ namespace todomvvm
             Tasks.Add(newTask);
             OnPropertyChanged(nameof(Tasks));
             NewTaskTitle = string.Empty;
-            taskCount++;
+            TaskCount++;
             OnPropertyChanged(nameof(taskCount));
         }
         public void OnToggleCompleted(TaskToDo item) 
